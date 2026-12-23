@@ -127,7 +127,7 @@ Inspecting the largest standardized coefficients of `poisson` shows football-con
 
 ### Pros
 - **Clean, reproducible pipeline:** Incremental SQLite caching, exact `match_id` verification, zero data leakage, chronological validation.
-- **Fast on any CPU:** Training both models takes ~10 seconds; predicting a single match takes ~1–2 seconds.
+- **Fast on any CPU:** Training both models takes ~10 seconds; predicting a single match takes ~1–2 seconds. Even my ThinkPad X230 with 8GB of RAM and i5-3320M runs it (barely).
 - **Well-calibrated probabilities:** Symmetrical home/away behavior (e.g., strong teams narrowly edge tough away fixtures while dominating at home) and realistic uncertainty across exact scorelines.
 - **Always up to date:** Single command syncs newly finished matches and stats without re-crawling history.
 
