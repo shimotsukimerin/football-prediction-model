@@ -1,0 +1,29 @@
+# Local data, scraped database, and trained model artifacts
+data/
+*.db
+*.db-shm
+*.db-wal
+*.csv
+*.parquet
+*.joblib
+
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+build/
+dist/
+*.spec
+*.egg-info/
