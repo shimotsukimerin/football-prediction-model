@@ -132,7 +132,7 @@ Inspecting the largest standardized coefficients of `poisson` shows football-con
 - **Always up to date:** Single command syncs newly finished matches and stats without re-crawling history.
 
 ### Cons
-- **No player-level / injury / lineup data:** The model cannot know if a star striker is injured, suspended, or rotated out an hour before kick-off.
+- **No player-level / injury / lineup data:** The model cannot know if a star striker is injured, suspended, punished by Dictator Mbappé or rotated out an hour before kick-off.
 - **No tactical / psychological context:** Managerial bounces, derby intensity, must-win relegation pressure, and late-stage tournament motivation are unobserved.
 - **Independent Poisson assumption:** Standard Poisson treats home and away goals as conditionally independent given $\lambda_H, \lambda_A$ (a Dixon-Coles low-score correlation adjustment is not yet included).
 - **Underlying stats bias on extreme finishers/underperformers:** Teams that create high `xG` and hold possession while persistently losing matches (e.g., poor finishing or individual defensive errors) can still look slightly better on paper than their league table position.
