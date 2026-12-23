@@ -125,13 +125,13 @@ Inspecting the largest standardized coefficients of `poisson` shows football-con
 
 ## 6. Strengths & Limitations
 
-### What Works Well
+### Pros
 - **Clean, reproducible pipeline:** Incremental SQLite caching, exact `match_id` verification, zero data leakage, chronological validation.
 - **Fast on any CPU:** Training both models takes ~10 seconds; predicting a single match takes ~1–2 seconds.
 - **Well-calibrated probabilities:** Symmetrical home/away behavior (e.g., strong teams narrowly edge tough away fixtures while dominating at home) and realistic uncertainty across exact scorelines.
 - **Always up to date:** Single command syncs newly finished matches and stats without re-crawling history.
 
-### Honest Limitations
+### Cons
 - **No player-level / injury / lineup data:** The model cannot know if a star striker is injured, suspended, or rotated out an hour before kick-off.
 - **No tactical / psychological context:** Managerial bounces, derby intensity, must-win relegation pressure, and late-stage tournament motivation are unobserved.
 - **Independent Poisson assumption:** Standard Poisson treats home and away goals as conditionally independent given $\lambda_H, \lambda_A$ (a Dixon-Coles low-score correlation adjustment is not yet included).
@@ -167,11 +167,11 @@ pip install -r requirements.txt
 ```
 
 ### 1. Crawl / Update Data from FotMob
-First run (all 3 seasons; safe to stop with `Ctrl+C` and resume anytime):
+First run (all 3 seasons; safe to stop with `Ctrl+C` and resume anytime, estimated ~1hr to crawl data):
 ```powershell
 python update_data.py --workers 6 --delay 0.1
 ```
-Fast real-time update (current season `2026/2027` only):
+Real-time update (current season `2026/2027` only):
 ```powershell
 python update_data.py --current-only --workers 6 --delay 0.1
 ```
@@ -179,13 +179,14 @@ Check local database status:
 ```powershell
 python update_data.py --status
 ```
+*Note: `--workers` controls the number of concurrent HTTP threads pulling data from FotMob. Keep it around `4–6` (or lower it / increase `--delay`) to avoid rate-limiting (`429` errors). Setting it too high won't make things faster.*
 
 ### 2. Train Models
 Builds `data/features.csv`, evaluates `poisson`, `gbdt`, and `baseline_mean` on the latest 20% of matches, and saves both models + `best_model.joblib` under `data/models/`:
 ```powershell
 python train.py
 ```
-Optional flag to make the model prioritize recent form even more aggressively (default: `365`):
+Optional flag to make the model prioritize recent form more aggressively (default: `365`):
 ```powershell
 python train.py --half-life 180
 ```
@@ -202,8 +203,8 @@ python predict.py --home "Real Madrid" --away "Barcelona" --model all
 ```
 Useful flags:
 ```powershell
-python predict.py --home "Real Madrid" --away "Man City" --ucl      # Force UCL context
-python predict.py --home "Man United" --away "Porto" --uel           # Force UEL context
+python predict.py --home "Real Madrid" --away "Manchester City" --ucl      # Force UCL context
+python predict.py --home "Manchester United" --away "Cao Su Đồng Tháp" --uel           # Force UEL context
 python predict.py --home "Arsenal" --away "Chelsea" --update         # Sync latest matches first
 python predict.py --list-models                                      # Show saved models & test metrics
 python predict.py --list-teams                                       # List available team names
