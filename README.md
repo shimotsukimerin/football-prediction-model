@@ -8,7 +8,7 @@ A lightweight ML pipeline for predicting **football match scorelines** and **Win
 
 Predicting exact football scores directly as a multi-class classification problem fails quickly because the label space (`0-0`, `1-0`, `2-1`, `4-3`, ...) is large, sparse, and severely imbalanced.
 
-Instead, this project models **home and away goal counts** separately as conditional expectations ($\hat{\lambda}_{\text{home}}, \hat{\lambda}_{\text{away}}$) under a Poisson process:
+Instead, this project models **home and away goal counts** separately as conditional expectations ($`\hat{\lambda}_{\text{home}}, \hat{\lambda}_{\text{away}}`$) under a Poisson process:
 
 $$
 P(H = i, A = j) = \frac{\lambda_H^i e^{-\lambda_H}}{i!} \cdot \frac{\lambda_A^j e^{-\lambda_A}}{j!}, \quad i, j \in \{0, 1, \dots, 9\}
@@ -127,7 +127,7 @@ Inspecting the largest standardized coefficients of `poisson` shows football-con
 
 ### What Works Well
 - **Clean, reproducible pipeline:** Incremental SQLite caching, exact `match_id` verification, zero data leakage, chronological validation.
-- **Fast on any CPU:** Training both models takes ~30 seconds; predicting a single match takes ~1–2 seconds.
+- **Fast on any CPU:** Training both models takes ~10 seconds; predicting a single match takes ~1–2 seconds.
 - **Well-calibrated probabilities:** Symmetrical home/away behavior (e.g., strong teams narrowly edge tough away fixtures while dominating at home) and realistic uncertainty across exact scorelines.
 - **Always up to date:** Single command syncs newly finished matches and stats without re-crawling history.
 
