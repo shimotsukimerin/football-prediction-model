@@ -4,6 +4,16 @@ A lightweight ML pipeline for predicting **football match scorelines** and **Win
 
 ---
 
+## Disclaimer
+
+**This project is non-commercial.** Credits to FotMob for the data.
+
+This project is built strictly for personal interest, educational, and research purposes. I do not encourage or promote betting in any form, especially as it is prohibited under the laws of the **Socialist Republic of Vietnam**. As we say, *cờ bạc là bác thằng bần*.
+
+Raw match data is not stored or redistributed in this repository; users fetch data directly via the included incremental crawler.
+
+---
+
 ## 1. Problem Formulation
 
 Predicting exact football scores directly as a multi-class classification problem fails quickly because the label space (`0-0`, `1-0`, `2-1`, `4-3`, ...) is large, sparse, and severely imbalanced.
@@ -209,16 +219,6 @@ python predict.py --home "Arsenal" --away "Chelsea" --update         # Sync late
 python predict.py --list-models                                      # Show saved models & test metrics
 python predict.py --list-teams                                       # List available team names
 ```
----
-
-## Disclaimer
-
-**This project is non-commercial.** Credits to FotMob for the data.
-
-This project is built strictly for personal interest, educational, and research purposes. I do not encourage or promote betting in any form, especially as it is prohibited under the laws of the **Socialist Republic of Vietnam**. As we say, *cờ bạc là bác thằng bần*.
-
-Raw match data is not stored or redistributed in this repository; users fetch data directly via the included incremental crawler.
-
 ---
 
 ## Q&A
